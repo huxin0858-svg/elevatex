@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElevateX — TikTok 美区机构业务服务</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0A;
+    --white: #FFFFFF;
+    --pink: #FF2D55;
+    --pink-light: #FF6B84;
+    --pink-dim: rgba(255,45,85,0.08);
+    --gray-100: #F5F5F5;
+    --gray-200: #E8E8E8;
+    --gray-500: #888;
+    --gray-700: #333;
+    --text: #0A0A0A;
+    --muted: #666;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--pink); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+
+  .nav-cta {
+    background: var(--black);
+    color: var(--white) !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 100px;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--pink) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--pink-dim);
+    color: var(--pink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--pink);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    color: var(--black);
+    max-width: 900px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--pink);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 2.8rem;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--pink);
+    color: var(--white);
+    padding: 0.85rem 2.2rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,45,85,0.3); }
+
+  .btn-outline {
+    border: 1.5px solid var(--gray-200);
+    color: var(--black);
+    padding: 0.85rem 2.2rem;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--black); }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--black);
+    letter-spacing: -0.03em;
+  }
+  .stat-num span { color: var(--pink); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* TICKER */
+  .ticker {
+    background: var(--black);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex; gap: 3rem;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-item {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .ticker-dot { color: var(--pink); }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--black);
+    max-width: 600px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 520px;
+    line-height: 1.75;
+  }
+
+  /* SERVICES */
+  #services { background: var(--gray-100); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid var(--gray-200);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    background: var(--pink-dim);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.2rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-card p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* HOW IT WORKS */
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 3.5rem;
+    position: relative;
+  }
+
+  .step {
+    display: flex; flex-direction: column;
+  }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--gray-200);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step h3 {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+  }
+
+  .step p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* WHY US */
+  #why { background: var(--black); }
+  #why .section-label { color: var(--pink-light); }
+  #why .section-title { color: var(--white); }
+  #why .section-desc { color: rgba(255,255,255,0.5); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    margin-top: 3.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .why-item {
+    padding: 2rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .why-item:last-child { border-right: none; }
+
+  .why-item h3 {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .why-item p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.65;
+  }
+
+  .why-bullet {
+    width: 32px; height: 32px;
+    background: var(--pink);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+
+  /* CTA */
+  #contact {
+    background: linear-gradient(135deg, #FF2D55 0%, #FF6B84 100%);
+    text-align: center;
+  }
+
+  #contact .section-title { color: var(--white); max-width: 100%; }
+  #contact .section-desc { color: rgba(255,255,255,0.75); margin: 0 auto 2.5rem; }
+
+  .btn-white {
+    background: var(--white);
+    color: var(--pink);
+    padding: 0.9rem 2.5rem;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.15s;
+  }
+  .btn-white:hover { transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    padding: 2.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--pink); }
+
+  footer p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Elevate<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">TikTok US Official Agency Partner</div>
+  <h1>Grow Your Brand on<br><em>TikTok US</em><br>at Scale</h1>
+  <p class="hero-sub">ElevateX specializes in TikTok Shop US agency services — from account setup to creator partnerships and paid ads, we handle the full funnel for your brand.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Free Consultation →</a>
+    <a href="#services" class="btn-outline">Our Services</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">500<span>+</span></div>
+      <div class="stat-label">Brands Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">300<span>M+</span></div>
+      <div class="stat-label">Total Impressions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2<span>yrs+</span></div>
+      <div class="stat-label">In the US Market</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">TikTok Shop Setup</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Creator Partnerships</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Ad Account Management</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Tax Compliance</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">US Market Strategy</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Content Creation</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Data Analytics</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">TikTok Shop Setup</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Creator Partnerships</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Ad Account Management</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Tax Compliance</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">US Market Strategy</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Content Creation</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Data Analytics</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">Core Services</div>
+  <h2 class="section-title">Everything You Need to Win in the US Market</h2>
+  <p class="section-desc">As a TikTok US certified agency partner, ElevateX provides end-to-end support from market entry to viral growth.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏪</div>
+      <h3>TikTok Shop Setup</h3>
+      <p>We handle US store registration, W-9 tax forms, EIN applications, and compliance review — getting you live fast.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤝</div>
+      <h3>Creator Partnerships</h3>
+      <p>Access our network of US KOLs and KOCs, matched to your niche, with co-branded content and commission deal structures.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📢</div>
+      <h3>Paid Advertising</h3>
+      <p>Full TikTok Ads account management, creative production, and ROAS optimization to reach your ideal US buyers.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📦</div>
+      <h3>Product & Supply Chain</h3>
+      <p>Trend-driven product selection advice, US-market pricing strategy, and localized listing optimization for higher conversion.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Analytics & Reporting</h3>
+      <p>Regular store health reports, content performance breakdowns, and competitor benchmarking to keep your strategy sharp.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚖️</div>
+      <h3>Compliance & Tax Support</h3>
+      <p>Guidance on US sales tax, W-9 / W-8 filings, and TikTok platform policy compliance to keep your account safe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title">Four Steps to Launch Your US Business</h2>
+  <p class="section-desc">From first conversation to store live — ElevateX gives you a clear, transparent path to market.</p>
+
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Free Brand Audit</h3>
+      <p>We learn your product, target audience, and current challenges — then build a tailored entry strategy.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Compliance Setup</h3>
+      <p>We handle EIN registration, W-9 filing, and TikTok agency account binding to get your foundation right.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Content & Creator Launch</h3>
+      <p>We build your content pipeline, activate first-wave creators, and validate product-market fit with real sales data.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Scale & Optimize</h3>
+      <p>Data-driven iteration on ads, product mix, and creator strategy — with regular GMV reviews to keep growth compounding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-label">Why ElevateX</div>
+  <h2 class="section-title">Not Just a Vendor — Your US Growth Partner</h2>
+  <p class="section-desc">We're embedded in the US TikTok ecosystem, so you don't have to be.</p>
+
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-bullet">✓</div>
+      <h3>Certified Agency Status</h3>
+      <p>TikTok-authorized agency with a dedicated account manager and priority review access for our clients.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-bullet">✓</div>
+      <h3>Local US Team</h3>
+      <p>On-the-ground operators who understand American consumer culture — no guesswork, no cultural misfires.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-bullet">✓</div>
+      <h3>Data-First Decisions</h3>
+      <p>Every strategy is grounded in first-party platform data. No gut-feeling budgeting — every dollar is accountable.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-bullet">✓</div>
+      <h3>Full-Funnel Coverage</h3>
+      <p>From compliance to viral product launches — one team owns the whole journey, so nothing falls through the cracks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="section-label" style="color: rgba(255,255,255,0.7);">Get Started</div>
+  <h2 class="section-title">Ready to Enter the US Market?</h2>
+  <p class="section-desc">Drop us a message and the ElevateX team will reach out within 24 hours with a free brand audit.</p>
+  <a href="mailto:elevatex601@126.com" class="btn-white">Book a Free Consultation →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Elevate<span>X</span></a>
+  <p>© 2026 ElevateX. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#how">How It Works</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
